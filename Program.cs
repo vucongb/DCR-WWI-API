@@ -14,7 +14,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-builder.Services.AddDbContext<WideWorldContext>(options => options.UseSqlServer("WWIConString"));
+builder.Services.AddDbContext<WideWorldContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("WWIConString")));
 
 //register dependency injection
 builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
@@ -31,6 +32,8 @@ builder.Services.AddScoped<IInventoryService, InventoryService>();
 builder.Services.AddScoped<IStockItemService, StockItemService>();
 builder.Services.AddScoped<ISupplierService, SupplierService>();
 
+builder.Services.AddScoped<IInvoiceRepository, InvoiceRepository>();
+builder.Services.AddScoped<IInvoiceService, InvoiceService>();
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
@@ -63,7 +66,7 @@ app.MapGet("/dbtest", async (WideWorldContext db) =>
         return Results.Ok(new { Database = "Connected" });
     }
     catch (Exception ex)
-    { 
+    {
         return Results.Problem("Database connection failed: " + ex.Message);
     }
 });
