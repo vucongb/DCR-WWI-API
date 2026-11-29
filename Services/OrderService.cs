@@ -37,7 +37,7 @@ namespace WWI.WebAPI.Services
                 {
                     OrderId = order.OrderId,
                     OrderDate = order.OrderDate,
-                    // ExpectedDelieryDate is never null in WWI db,
+                    // ExpectedDeliveryDate is never null in WWI db,
                     // so "Expected delivery date unavailable" can't happen here
                     ExpectedDeliveryDate = order.ExpectedDeliveryDate.ToString("yyyy-MM-dd"),
                     IsDelivered = isDelivered,

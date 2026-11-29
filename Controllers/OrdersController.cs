@@ -9,8 +9,8 @@ namespace WWI.WebAPI.Controllers
     [ApiController]
     public class OrdersController : ControllerBase
     {
-        private IOrderService _orderService;
-        private ILogger<OrdersController> _logger;
+        private readonly IOrderService _orderService;
+        private readonly ILogger<OrdersController> _logger;
 
         public OrdersController(IOrderService service, ILogger<OrdersController> logger)
         {
