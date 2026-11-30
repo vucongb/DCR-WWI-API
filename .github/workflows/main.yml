@@ -2,25 +2,32 @@ name: CI Build - WWI-API
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [main]
   pull_request:
-    branches: [ "main" ]
-    #Operations TO-DO: Add manual trigger
+    branches: [main]
+  workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
-  #Operations TO-DO: Replace or update steps to successfully trigger the workflow
+
     steps:
-    - name: Checkout code
+      - name: Checkout code
+        uses: actions/checkout@v7
 
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '9.0.x'
 
-    - name: Setup .NET
+      - name: Restore dependencies
+        run: dotnet restore WWI.WebAPI.sln
 
+      - name: Build solution
+        run: dotnet build WWI.WebAPI.sln --no-restore --configuration Release
 
-    - name: Restore dependencies
+      - name: Check code formatting
+        run: dotnet format WWI.WebAPI.sln --verify-no-changes
 
-
-    - name: Build solution
-
-
-    - name: Check code formatting
+      - name: Publish
+        run: dotnet publish WWI.WebAPI.csproj --configuration Release --no-build --output ./publish
