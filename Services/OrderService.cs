@@ -52,5 +52,65 @@ namespace WWI.WebAPI.Services
                 throw;
             }
         }
+
+
+        /// <summary> 
+        /// Gets a customer's 5 newest orders as summaries (order ID + date). 
+        /// </summary> 
+        /// <param name="customerId">The customer ID to search for.</param> 
+        /// <returns>Up to 5 order summaries. An empty list if there are none.</returns> 
+        public async Task<List<OrderSummaryDTO>> GetRecentOrdersAsync(int customerId)
+        {
+            try
+            {
+                var orders = await _orderRepo.GetRecentOrdersByCustomerAsync(customerId);
+                // Turn each Order (entity) into an OrderSummaryDTO
+                return orders.Select(o => new OrderSummaryDTO
+                {
+                    OrderId = o.OrderId,
+                    OrderDate = o.OrderDate,
+                }).ToList();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "An error occurred while retrieving orders for customer {CustomerId}.", customerId);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Gets the details for one order.
+        /// </summary>
+        /// <param name="orderId">The order ID to search for.</param>
+        /// <returns>The order details, or null if the order does not exist.</returns>
+        public async Task<OrderDetailDTO?> GetOrderDetailAsync(int orderId)
+        {
+            try
+            {
+                var order = await _orderRepo.GetOrderWithLinesAsync(orderId);
+
+                if (order == null)
+                    return null;
+
+                return new OrderDetailDTO
+                {
+                    OrderId = order.OrderId,
+                    OrderDate = order.OrderDate,
+                    // for each order in the list, make a new DTO like this.
+                    Lines = order.OrderLines.Select(l => new OrderLineDTO
+                    {
+                        Description = l.Description,
+                        Quantity = l.Quantity,
+                    }).ToList(),
+                };
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(
+                    ex,
+                    "An error occurred while retrieving details for order {OrderId}.", orderId);
+                throw;
+            }
+        }
     }
 }

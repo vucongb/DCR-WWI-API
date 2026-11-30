@@ -11,5 +11,20 @@ namespace WWI.WebAPI.Services.Interfaces
         /// <param name="orderId">The order ID to check</param>
         /// <returns>The delivery status, or null if the order does not exist</returns>
         Task<DeliveryStatusDTO?> GetDeliveryStatusAsync(int orderId);
+
+
+        /// <summary> 
+        /// Gets a customer's 5 newest orders as summaries (order ID + date). 
+        /// </summary> 
+        /// <param name="customerId">The customer ID to search for.</param> 
+        /// <returns>Up to 5 order summaries. An empty list if there are none.</returns> 
+        Task<List<OrderSummaryDTO>> GetRecentOrdersAsync(int customerId);
+
+        /// <summary> 
+        /// Gets the details for one order.
+        /// </summary> 
+        /// <param name="orderId">The order ID to search for.</param> 
+        /// <returns>___</returns> 
+        Task<OrderDetailDTO?> GetOrderDetailAsync(int orderId);
     }
 }
