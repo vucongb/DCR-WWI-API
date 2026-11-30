@@ -1,25 +1,36 @@
-# WWI.WebAPI
+# WWI-API
 
-### Project Description
-This project serves as a *starting point* for the COMP268 - Enterprise Application Development 2 final project. It is created by the faculty of Business Information Systems at Saskatchewan Polytechnic.
+## About WWI-API
 
-### Data Context
-WWI.WebAPI uses the sample database of Wide World Importers (WWI) created by Microsoft.
+WWI-API is a .NET 9 Web API that uses the Wide World Importers database. Our team is developing API endpoints for a customer order portal so customers can find their orders and check delivery progress.
 
-In COMP267 and COMP268 WWI is used to learn about RESTful APIs, enterprise patterns, DevOps, and agile methodologies.
+## The Development Team
 
-### Database Connection
-In **appsettings.json**, there is a connection string to a *localhost database*.  If your local environment does not use localhost, be sure to update your connection string!
+**Team DCR**
 
-**If you do not have a local copy of WWI DB**, you can download a .bak from the link below and restore the database on your localhost. 
-[https://github.com/Microsoft/sql-server-samples/releases/tag/wide-world-importers-v1.0](url)
+| Member | Role | Main work |
+| --- | --- | --- |
+| Vu Cong Bui | Lead Developer | Repository setup, delivery status feature, and pull request reviews |
+| Vi Nguyen | Developer | Search orders by customer feature |
+| Dhipanita Chakma | Operations Specialist | README, task list, and GitHub Actions pipeline |
 
-### API Endpoint Testing
-The API is configured with Swagger UI. To navigate to the Swagger page, run the project locally, and append **/swagger** to your https URL. 
+## Project Vision
 
-The starter project comes with a ***/dbtest*** endpoint to confirm the database connection works. This test is written directly in Program.cs for simplicity. 
+Our vision is a Customer Order Portal that lets WWI customers search for orders, view delivery status, reorder items, and remove unwanted items. In this iteration, our team is working on order search and delivery status.
 
-### How To Run This Project
-Clone the repository and open the project in Visual Studio (VS).
+## Current Features
 
-Run the project using VS and navigate to the /swagger URL. There is a single /dbtest endpoint you can attempt. If the database can successfully connect, a "Connected" message appears as a response. 
+The two user stories chosen for this iteration are:
+
+1. **Search orders by customer:** As a customer, I want to search for my orders so I can see my recent orders and their details.
+2. **View delivery status:** As a customer, I want to see the delivery status of my order so I can track its progress.
+
+## Branching Convention
+
+We create a separate branch for each change:
+
+- `feature/<name>` for an API feature
+- `ops/<name>` for operations work, such as `ops/readme`
+- `setup/<name>` for project setup
+
+We push changes to our branches and create pull requests into `main`. A teammate reviews the pull request, and we check that the GitHub Actions workflow passes before merging.
