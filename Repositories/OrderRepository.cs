@@ -63,8 +63,8 @@ namespace WWI.WebAPI.Repositories
         /// <summary> 
         ///  Gets one order with its order lines loaded.
         /// </summary> 
-        /// <param name="orderId">The orderID to serch for</param> 
-        /// <returns>The order line, or null if the order does not exsit</returns> 
+        /// <param name="orderId">The orderID to search for</param> 
+        /// <returns>The order with its lines, or null if the order does not exist</returns> 
         public async Task<Order?> GetOrderWithLinesAsync(int orderId)
         {
             try
@@ -75,7 +75,7 @@ namespace WWI.WebAPI.Repositories
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "An error occurred while retrieving order { OrderId } with its lines.", orderId);
+                _logger.LogError(ex, "An error occurred while retrieving order {OrderId} with its lines.", orderId);
                 throw;
             }
         }

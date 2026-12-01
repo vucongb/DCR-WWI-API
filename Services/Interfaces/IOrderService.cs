@@ -12,7 +12,6 @@ namespace WWI.WebAPI.Services.Interfaces
         /// <returns>The delivery status, or null if the order does not exist</returns>
         Task<DeliveryStatusDTO?> GetDeliveryStatusAsync(int orderId);
 
-
         /// <summary> 
         /// Gets a customer's 5 newest orders as summaries (order ID + date). 
         /// </summary> 
@@ -24,7 +23,7 @@ namespace WWI.WebAPI.Services.Interfaces
         /// Gets the details for one order.
         /// </summary> 
         /// <param name="orderId">The order ID to search for.</param> 
-        /// <returns>___</returns> 
+        /// <returns>The order details, or null if the order does not exist</returns> 
         Task<OrderDetailDTO?> GetOrderDetailAsync(int orderId);
     }
 }

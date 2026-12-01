@@ -53,7 +53,6 @@ namespace WWI.WebAPI.Services
             }
         }
 
-
         /// <summary> 
         /// Gets a customer's 5 newest orders as summaries (order ID + date). 
         /// </summary> 

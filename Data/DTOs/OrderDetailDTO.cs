@@ -1,13 +1,17 @@
 ﻿namespace WWI.WebAPI.Data.DTOs
-/// <summary> 
-/// one order with its items/details (OrderId, OrderDate, OrderLine) 
-/// </summary> public class OrderDetailDTO
 {
+    /// <summary>
+    /// One order with its items: order ID, order date and the order lines
+    /// </summary>
     public class OrderDetailDTO
     {
         public int OrderId { get; set; }
-        public DateOnly OrderDate { get; set; } //DateOnly : the database Order.OrderDate is a date with no time, our team use th same type
-        public List<OrderLineDTO> Lines { get; set; } = new List<OrderLineDTO>(); // gives a starting value so it's never null  + A DTO can contain other DTOs.
+
+        // DateOnly: Order.OrderDate in the database is a date with no time
+        public DateOnly OrderDate { get; set; }
+
+        // Starts as an empty list so it is never null
+        public List<OrderLineDTO> Lines { get; set; } = new List<OrderLineDTO>();
 
     }
 }
