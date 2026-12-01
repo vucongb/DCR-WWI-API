@@ -6,7 +6,7 @@ PROJECT SETUP
 1. Create the team GitHub repository from the starter project
    Owner: Vu Cong Bui | Status: Done(PR#1)
 2. Set up and test the Wide World Importers database connection
-   Owner: Vu Cong Bui | Status: Done
+   Owner: Vu Cong Bui | Status: Done(PR#1)
 
 USER STORY 1 / SEARCH ORDERS BY CUSTOMER
 3. Identify the order and order-line data needed for the response DTOs
