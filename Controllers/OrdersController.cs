@@ -33,5 +33,40 @@ namespace WWI.WebAPI.Controllers
             }
             return Ok(deliveryStatusDTO);
         }
+
+        /// <summary> 
+        /// GET api/Orders?customerId=90 : returns the customer's 5 newest orders. 
+        /// </summary> 
+        /// <param name="customerId">The customer ID to search for.</param> 
+        /// <returns>200 with up to 5 orders, or 404 "No orders found." if there are none.</returns> 
+        [HttpGet]
+        public async Task<ActionResult<List<OrderSummaryDTO>>> GetOrdersByCustomer([FromQuery] int customerId)
+        {
+            var orders = await _orderService.GetRecentOrdersAsync(customerId);
+            if (orders.Count == 0)
+            {
+                return NotFound("No orders found.");
+            }
+            return Ok(orders);
+        }
+
+        /// <summary>
+        /// Gets an order and its line details.
+        /// </summary>
+        /// <param name="orderId">The ID of the order to retrieve.</param>
+        /// <returns>200 with the order details, or 404 if the order is not found.</returns>
+        [HttpGet("{orderId}")]
+        public async Task<ActionResult<OrderDetailDTO>> GetOrderDetail(int orderId)
+        {
+            var orderDetailDTO =
+                await _orderService.GetOrderDetailAsync(orderId);
+
+            if (orderDetailDTO == null)
+            {
+                return NotFound($"Order {orderId} not found.");
+            }
+
+            return Ok(orderDetailDTO);
+        }
     }
 }
